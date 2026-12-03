@@ -1,6 +1,6 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { useMotionValue, animate, motion } from 'framer-motion';
+import { useMotionValue, animate, motion } from 'motion/react';
 import { useState, useEffect } from 'react';
 import useMeasure from 'react-use-measure';
 
@@ -11,6 +11,7 @@ type InfiniteSliderProps = {
   durationOnHover?: number;
   direction?: 'horizontal' | 'vertical';
   reverse?: boolean;
+  paused?: boolean;
   className?: string;
 };
 
@@ -21,6 +22,7 @@ export function InfiniteSlider({
   durationOnHover,
   direction = 'horizontal',
   reverse = false,
+  paused = false,
   className,
 }: InfiniteSliderProps) {
   const [currentDuration, setCurrentDuration] = useState(duration);
@@ -30,6 +32,7 @@ export function InfiniteSlider({
   const [key, setKey] = useState(0);
 
   useEffect(() => {
+    if (paused) return;
     let controls;
     const size = direction === 'horizontal' ? width : height;
     const contentSize = size + gap;
@@ -70,6 +73,7 @@ export function InfiniteSlider({
     isTransitioning,
     direction,
     reverse,
+    paused,
   ]);
 
   const hoverProps = durationOnHover

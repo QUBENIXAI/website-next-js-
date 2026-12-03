@@ -90,3 +90,7 @@
 
 //   return Response.json({ answer });
 // }
+
+// The handler above is disabled. This empty export keeps the file a valid
+// module so `next build` type-checks; restore the POST handler to re-enable.
+export {};

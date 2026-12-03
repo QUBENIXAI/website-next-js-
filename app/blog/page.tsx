@@ -1,52 +1,66 @@
-import { getPosts } from "@/lib/blog"
+import BlogLanding from "@/components/blog/blog-landing"
+import JsonLd from "@/components/blog/json-ld"
+import { SITE_URL, absoluteImage, getPostMetas } from "@/lib/blog"
 import type { Metadata } from "next"
-import Link from "next/link"
-import BlogIcon from "@/components/icon-crafts/blog-icon"
+
+const description =
+    "Practical guides on AI agents, workflow automation, AI chatbots, WhatsApp automation, MCP, AI search (GEO) and business software for growing companies in India and worldwide."
 
 export const metadata: Metadata = {
-    title: "Blog",
+    title: "Blog: AI Automation, AI Agents & Business Software Insights",
+    description,
+    keywords: [
+        "AI automation blog",
+        "AI agents",
+        "business automation",
+        "AI chatbots",
+        "WhatsApp automation India",
+        "Model Context Protocol",
+        "generative engine optimization",
+        "n8n",
+        "CRM vs ERP",
+    ],
+    alternates: { canonical: "/blog" },
+    openGraph: {
+        type: "website",
+        url: "/blog",
+        title: "Qubenix Blog: AI, Automation & Smarter Business Insights",
+        description,
+        siteName: "Qubenix",
+        images: [{ url: "/Header.png", alt: "Qubenix" }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Qubenix Blog: AI, Automation & Smarter Business Insights",
+        description,
+    },
 }
 
 export default async function BlogPage() {
-    const posts = await getPosts()
+    const posts = await getPostMetas()
+
+    const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        name: "Qubenix Blog",
+        url: `${SITE_URL}/blog`,
+        description,
+        publisher: { "@type": "Organization", name: "Qubenix", url: SITE_URL, logo: `${SITE_URL}/Header.png` },
+        blogPost: posts.map((post) => ({
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.description,
+            url: `${SITE_URL}/blog/${post.slug}`,
+            image: absoluteImage(post.image),
+            datePublished: post.isoDate || undefined,
+            author: { "@type": "Organization", name: post.author },
+        })),
+    }
 
     return (
-        <div className="flex flex-1 justify-center px-6 mt-10">
-        <main className="flex w-full max-w-6xl flex-col px-5 pt-10 pb-4 sm:px-8">
-            <section className="flex flex-col items-center text-center">
-                <BlogIcon />
-                <h1 className="mt-4 text-4xl font-medium tracking-tight text-black sm:text-6xl">
-                    From the Qubenix Blogs
-                </h1>
-                <p className="mt-3 max-w-xl text-base leading-6 text-[#8a8a8a] sm:text-lg sm:leading-7">
-                    We ocasionally post blogs on AI automation, agents, and the systems we build for growing teams.
-                </p>
-            </section>
-
-            <section className="mt-14 flex w-full flex-col">
-                {posts.map((post) => (
-                    <Link
-                        key={post.slug}
-                        href={`/blog/${post.slug}`}
-                        className="group flex flex-col gap-2 border-t border-[#ececec] py-6 last:border-b sm:flex-row sm:items-baseline sm:justify-between sm:gap-10"
-                    >
-                        <div className="min-w-0">
-                            <h2 className="text-lg font-medium tracking-tight text-black transition-colors duration-200 group-hover:text-[#3C32AC] sm:text-xl">
-                                {post.title}
-                            </h2>
-                            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[#6b6b6b]">
-                                {post.description}
-                            </p>
-                        </div>
-                        <p className="shrink-0 text-xs text-[#8a8a8a] sm:text-sm">
-                            {post.date}
-                            <span className="px-1.5">·</span>
-                            {post.readingTime}
-                        </p>
-                    </Link>
-                ))}
-            </section>
-        </main>
-        </div>
+        <>
+            <JsonLd data={structuredData} />
+            <BlogLanding posts={posts} />
+        </>
     )
 }

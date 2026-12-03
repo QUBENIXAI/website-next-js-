@@ -4,9 +4,12 @@ description: "A comprehensive technical and commercial guide to AI voice agents 
 date: "October 18, 2026"
 author: "Qubenix Editorial Team"
 readingTime: "5 min read"
-image: ""
-imageAlt: ""
-order: 4
+image: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1200&q=80"
+imageAlt: "Vintage telephone on a desk representing business phone calls"
+order: 7
+category: "Customer Experience"
+keywords: "AI voice agents, AI phone agents, voice AI for business, AI call automation, conversational AI telephony"
+cardTitle: "AI Voice Agents for Business"
 ---
 
 ### Key takeaways

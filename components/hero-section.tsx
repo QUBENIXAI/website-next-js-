@@ -1,7 +1,7 @@
 "use client"
 
-import { motion } from "motion/react"
-import { useState } from "react"
+import { motion, useScroll, useTransform } from "motion/react"
+import { useRef, useState } from "react"
 import CtaButton from "./cta-button"
 import { ArrowBendUpRightIcon, BrainIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRouter } from "next/navigation";
@@ -49,6 +49,12 @@ function GrowthHighlight() {
 
 export default function HeroSection() {
     const router = useRouter();
+    const previewRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: previewRef,
+        offset: ["start end", "end start"],
+    });
+    const previewY = useTransform(scrollYProgress, [0, 1], [16, -20]);
     return (
         <div className="relative w-full overflow-x-hidden ">
             <svg
@@ -124,22 +130,24 @@ export default function HeroSection() {
                     </button> */}
                 </div>
             </section>
-            <div className="relative z-10 mx-auto flex w-full max-w-7xl justify-center sm:px-6">
+            <div ref={previewRef} className="relative z-10 mx-auto flex w-full max-w-7xl justify-center sm:px-6">
                 <ArrowText />
                 <motion.div
                     className="relative flex w-full justify-center"
-                    initial={{ filter: "blur(18px)", opacity: 0.65 }}
-                    whileInView={{ filter: "blur(0px)", opacity: 1 }}
-                    viewport={{ once: true, amount: 0.35 }}
-                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ y: previewY }}
+                    initial={{ opacity: 0.65, y: 14, scale: 0.985 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 >
                     <Image
                         src="/image.png"
                         alt="Hero Image"
                         width={4712}
                         height={2956}
+                        sizes="(min-width: 1280px) 1280px, 100vw"
                         priority
-                        className="h-auto w-[148%] max-w-none sm:w-full"
+                        className="h-auto w-full px-3 sm:px-0"
                     />
                     <div
                         aria-hidden

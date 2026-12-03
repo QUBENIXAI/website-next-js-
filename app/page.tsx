@@ -9,10 +9,11 @@ import Bento2 from "@/components/bento-section/bento-2";
 import Bento3 from "@/components/bento-section/bento-3";
 import AboutUs from "@/components/about-us/about-us";
 import TestimonialSection from "@/components/testimonials";
+import { FadeUp } from "@/components/motion/fade-up";
 
 export default function Home() {
   return (
-    <div className="flex w-full flex-1 flex-col items-center gap-16 bg-background font-sans sm:gap-24">
+    <main className="flex w-full flex-1 flex-col items-center gap-16 bg-background font-sans sm:gap-24">
       <HeroSection />
       <section id="services" className="flex w-full flex-col items-center px-4 sm:px-6">
         <div className="flex w-full max-w-6xl flex-col items-center gap-2 text-center">
@@ -23,13 +24,15 @@ export default function Home() {
             Websites, business systems, industry AI, and voice agents built around how your team operates.
           </p>
         </div>
-        <div className="mt-8 flex w-full max-w-6xl flex-col gap-4 sm:mt-10 xl:flex-row xl:items-stretch">
-          <Bento1 />
-          <div className="flex w-full min-w-0 flex-1 flex-col gap-4">
-            <Bento2 />
-            <Bento3 />
+        <FadeUp className="mt-8 w-full max-w-6xl sm:mt-10">
+          <div className="flex w-full flex-col gap-4 xl:flex-row xl:items-stretch">
+            <Bento1 />
+            <div className="flex w-full min-w-0 flex-1 flex-col gap-4">
+              <Bento2 />
+              <Bento3 />
+            </div>
           </div>
-        </div>
+        </FadeUp>
       </section>
       <WhatWeProvide />
       <ProcessSection />
@@ -37,6 +40,6 @@ export default function Home() {
       <TestimonialSection />
       <FaqSection />
       <Footer />
-    </div>
+    </main>
   );
 }

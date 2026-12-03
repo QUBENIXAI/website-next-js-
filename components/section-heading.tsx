@@ -1,8 +1,9 @@
 "use client"
 
 import { motion } from "motion/react"
+import { SPRING_SNAPPY } from "@/lib/motion"
 
-const spring = { type: "spring" as const, stiffness: 380, damping: 32 }
+const spring = SPRING_SNAPPY
 
 export function SectionHighlight({
     children,
@@ -56,11 +57,11 @@ export default function SectionHeading({
     align?: "center" | "start"
 }) {
     return (
-        <motion.h1
+        <motion.h2
             className={`relative w-fit bg-white px-3 py-1.5 sm:px-4 sm:py-2 ${align === "start" ? "mr-auto ml-0 self-start" : "mx-auto"} ${className}`}
             initial="rest"
             whileInView="active"
-            viewport={{ amount: 0.7 }}
+            viewport={{ once: true, amount: 0.7 }}
         >
             <motion.span
                 className="pointer-events-none absolute inset-0 border border-dashed border-[#2F1BB1]"
@@ -85,6 +86,6 @@ export default function SectionHeading({
             >
                 {children}
             </motion.span>
-        </motion.h1>
+        </motion.h2>
     )
 }

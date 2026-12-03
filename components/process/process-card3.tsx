@@ -21,7 +21,7 @@ export default function ProcessCard3() {
                 />
                 <div className="relative">
                     <p className="text-base font-medium tracking-tight sm:text-xl">03. Build & Scale</p>
-                    <p className="mt-1 text-xs leading-5 text-[#9a9a9a] sm:text-sm sm:leading-normal">We develop and connect the agreed solution with functionality and maintainability in focus, supporting evolution as requirements grow.</p>
+                    <p className="mt-1 text-xs leading-5 text-[#616161] sm:text-sm sm:leading-normal">We develop and connect the agreed solution with functionality and maintainability in focus, supporting evolution as requirements grow.</p>
                 </div>
             </div>
         </div>

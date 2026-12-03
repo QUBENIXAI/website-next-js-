@@ -13,9 +13,9 @@ export default function Bento2() {
                     <Visual2 />
                 </div>
                 <div className="flex flex-1 flex-col gap-1.5 px-1.5 pt-4 pb-1">
-                    <h2 className="text-base font-medium tracking-tight text-black sm:text-[17px]">
+                    <h3 className="text-base font-medium tracking-tight text-black sm:text-[17px]">
                         CRM, ERP & Business Systems
-                    </h2>
+                    </h3>
                     <p className="text-sm leading-6 text-[#1a1a1a]">
                         Centralize sales, projects, finance, and internal workflows with integrated CRM, ERP, and admin dashboards.
                     </p>
@@ -28,9 +28,9 @@ export default function Bento2() {
                     <VoiceVisual />
                 </div>
                 <div className="flex flex-1 flex-col gap-1.5 px-4 pt-1 pb-4 sm:px-5">
-                    <h2 className="text-base font-medium tracking-tight text-black sm:text-[17px]">
+                    <h3 className="text-base font-medium tracking-tight text-black sm:text-[17px]">
                         AI Voice Agents &amp; Calling
-                    </h2>
+                    </h3>
                     <p className="text-sm leading-6 text-[#1a1a1a]">
                         Build AI-powered voice agents for inbound and outbound
                         calls, customer inquiries, lead qualification,

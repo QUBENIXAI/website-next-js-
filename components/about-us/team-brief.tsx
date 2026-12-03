@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import {
     Brain,
     Cloud,
@@ -49,39 +49,6 @@ function rayPath(cx: number, cy: number) {
     }, ${HUB_CX} ${RAY_END_Y}`
 }
 
-/**
- * A short blue highlight that rides the ray from the tool card down into the
- * hub. It uses a normalised dash so every path gets the same comet length,
- * regardless of how far the card sits from the centre.
- */
-function RayPulse({ d, delay }: { d: string; delay: number }) {
-    return (
-        <motion.path
-            d={d}
-            fill="none"
-            stroke="#5C9DFF"
-            strokeWidth={1.6}
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            pathLength={1}
-            strokeDasharray="0.055 0.945"
-            initial={{ strokeDashoffset: 0, opacity: 0 }}
-            animate={{
-                strokeDashoffset: [0, -1],
-                opacity: [0, 1, 1, 0],
-            }}
-            transition={{
-                duration: 2.4,
-                times: [0, 0.1, 0.9, 1],
-                delay,
-                repeat: Infinity,
-                repeatDelay: 0.8,
-                ease: "easeInOut",
-            }}
-        />
-    )
-}
-
 export default function TeamBrief() {
     return (
         <div className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white sm:rounded-[1rem]">
@@ -91,8 +58,6 @@ export default function TeamBrief() {
 }
 
 function ConvergenceVisual() {
-    const reduceMotion = useReducedMotion()
-
     return (
         <div className="relative flex w-full flex-1 flex-col justify-center overflow-hidden pt-4">
             <div className="@container relative mx-auto aspect-[340/470] w-full max-w-[420px]">
@@ -144,7 +109,7 @@ function ConvergenceVisual() {
                     </defs>
 
                     <g mask="url(#ray-mask)">
-                        {TOOL_CARDS.map(({ cx, cy, label }, index) => {
+                        {TOOL_CARDS.map(({ cx, cy, label }) => {
                             const d = rayPath(cx, cy)
 
                             return (
@@ -157,9 +122,6 @@ function ConvergenceVisual() {
                                         strokeLinecap="round"
                                         vectorEffect="non-scaling-stroke"
                                     />
-                                    {!reduceMotion && (
-                                        <RayPulse d={d} delay={index * 0.16} />
-                                    )}
                                 </g>
                             )
                         })}
@@ -183,7 +145,7 @@ function ConvergenceVisual() {
                         }}
                         className="absolute flex aspect-[50/48] flex-col items-center justify-center gap-[1.5cqw] rounded-[24%] bg-white shadow-[0_1px_2px_rgba(23,23,23,0.05),0_6px_16px_-8px_rgba(63,70,181,0.28)] ring-1 ring-black/[0.04]"
                     >
-                        <span className="size-[5cqw] text-[#5145F5]">
+                        <span className="size-[5cqw] text-[#3C32A3]">
                             <Icon className="size-full" />
                         </span>
 {/* 
@@ -195,7 +157,7 @@ function ConvergenceVisual() {
 
                 {/* Centre Typography */}
                 <div className="absolute left-1/2 top-[43%] z-10 w-[94%] -translate-x-1/2 -translate-y-1/2 text-center">
-                    <h2 className="font-serif text-[7.5cqw] leading-[1.08] tracking-[-0.055em] text-neutral-950">
+                    <h2 className="font-sans text-[7.5cqw] font-medium leading-[1.08] tracking-[-0.04em] text-neutral-950">
                         Everything. Working as One
                     </h2>
 
@@ -222,8 +184,7 @@ function ConvergenceVisual() {
         alt="Qubenix"
         width={2805}
         height={2763}
-        priority
-        unoptimized
+        sizes="96px"
         className="h-full w-full object-cover"
     />
 </div>

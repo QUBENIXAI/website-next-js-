@@ -39,6 +39,7 @@ export function GlobeAnalytics({
   const [data, setData] = useState(initialMarkers)
 
   useEffect(() => {
+    if (initialMarkers.length === 0) return
     const interval = setInterval(() => {
       setData((prev) =>
         prev.map((m) => ({
@@ -49,7 +50,7 @@ export function GlobeAnalytics({
       )
     }, 3000)
     return () => clearInterval(interval)
-  }, [])
+  }, [initialMarkers.length])
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     pointerInteracting.current = { x: e.clientX, y: e.clientY }
@@ -192,8 +193,8 @@ export function GlobeAnalytics({
             pointerEvents: "none" as const,
             whiteSpace: "nowrap" as const,
             opacity: `var(--cobe-visible-${m.id}, 0)`,
-            filter: `blur(calc((1 - var(--cobe-visible-${m.id}, 0)) * 8px))`,
-            transition: "opacity 0.3s, filter 0.3s",
+            transform: `scale(calc(0.92 + var(--cobe-visible-${m.id}, 0) * 0.08))`,
+            transition: "opacity 0.3s, transform 0.3s",
           }}
         >
           <span style={{

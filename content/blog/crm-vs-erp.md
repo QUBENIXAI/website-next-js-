@@ -4,9 +4,12 @@ description: "Compare CRM and ERP systems. Understand front-office sales vs back
 date: "October 18, 2026"
 author: "Qubenix Editorial Team"
 readingTime: "4 min read"
-image: ""
-imageAlt: ""
-order: 6
+image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+imageAlt: "Laptop showing a business analytics dashboard"
+order: 9
+category: "Business Software"
+keywords: "CRM vs ERP, difference between CRM and ERP, CRM software, ERP software, choose business software"
+cardTitle: "CRM vs ERP"
 ---
 
 ### Key takeaways

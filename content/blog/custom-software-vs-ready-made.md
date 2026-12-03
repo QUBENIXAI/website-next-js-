@@ -4,9 +4,12 @@ description: "A comprehensive engineering and financial evaluation of custom sof
 date: "October 18, 2026"
 author: "Qubenix Editorial Team"
 readingTime: "4 min read"
-image: ""
-imageAlt: ""
-order: 7
+image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+imageAlt: "Code editor open on a laptop screen"
+order: 10
+category: "Business Software"
+keywords: "custom software vs off-the-shelf, custom software development, SaaS vs custom, total cost of ownership software"
+cardTitle: "Custom vs Ready-Made Software"
 ---
 
 ### Key takeaways

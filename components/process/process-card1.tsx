@@ -19,7 +19,7 @@ export default function ProcessCard1() {
                 />
                 <div className="relative">
                     <p className="text-base font-medium tracking-tight sm:text-xl">01. Understanding</p>
-                    <p className="mt-1 text-xs leading-5 text-[#9a9a9a] sm:text-sm sm:leading-normal">We begin with your goals, existing processes, and technical requirements to understand what actually needs to change.</p>
+                    <p className="mt-1 text-xs leading-5 text-[#616161] sm:text-sm sm:leading-normal">We begin with your goals, existing processes, and technical requirements to understand what actually needs to change.</p>
                 </div>
             </div>
         </div>
@@ -30,10 +30,10 @@ export const Visual = () => {
     return (
         <motion.div
             className="relative w-full"
-            initial={{ filter: "blur(16px)", opacity: 0.5, y: 18 }}
-            whileInView={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.45 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0.4, y: 18, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
             <Image
                 src="/Understanding.png"

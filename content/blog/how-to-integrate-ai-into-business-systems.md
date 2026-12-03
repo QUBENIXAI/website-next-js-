@@ -4,9 +4,12 @@ description: "An enterprise engineering guide to integrating AI into legacy ERPs
 date: "October 18, 2026"
 author: "Qubenix Editorial Team"
 readingTime: "5 min read"
-image: ""
-imageAlt: ""
-order: 8
+image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+imageAlt: "Server rack with network cables in a data centre"
+order: 11
+category: "AI Integration"
+keywords: "integrate AI into business systems, AI integration, legacy ERP AI, AI middleware, enterprise AI integration"
+cardTitle: "Integrate AI into Your Systems"
 ---
 
 ### Key takeaways

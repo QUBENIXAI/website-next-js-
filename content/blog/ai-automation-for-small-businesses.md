@@ -6,7 +6,10 @@ author: "Qubenix Editorial Team"
 readingTime: "8 min read"
 image: "/blog/ai-automation.jpg"
 imageAlt: "Connected automation workflows across business tools"
-order: 1
+order: 4
+category: "Automation"
+keywords: "AI automation for small business, business process automation, workflow automation, SaaS integration, automate admin tasks"
+cardTitle: "AI Automation for Small Businesses"
 ---
 
 ![Connected automation workflows across business tools](/blog/ai-automation.jpg)

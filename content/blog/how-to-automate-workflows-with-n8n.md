@@ -6,7 +6,10 @@ author: "Qubenix Editorial Team"
 readingTime: "10 min read"
 image: "/blog/n8n-workflows.jpg"
 imageAlt: "Workflow nodes connecting business systems"
-order: 3
+order: 6
+category: "Automation"
+keywords: "n8n workflow automation, n8n tutorial, self-hosted automation, webhook automation, n8n AI agents"
+cardTitle: "Automate Workflows with n8n"
 ---
 
 ![Workflow nodes connecting business systems](/blog/n8n-workflows.jpg)

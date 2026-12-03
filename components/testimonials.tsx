@@ -1,9 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { animate, motion, useMotionValue } from "motion/react"
-import { useEffect, useRef } from "react"
 import SectionHeading from "./section-heading"
+import { InfiniteSlider } from "./infinite-slider"
 import { ProgressiveBlur } from "./progressive-blur"
 
 interface TestimonialProps {
@@ -11,9 +10,51 @@ interface TestimonialProps {
     position: string
     testimonial: string
     profile: string
+    industry?: string
+    services?: string
 }
 
 const testimonials: TestimonialProps[] = [
+    {
+        name: "Sadashib Mishra",
+        position: "CEO · Swablam Odisha",
+        industry: "Social Impact / Organisation",
+        services: "Website Design & Development",
+        testimonial: "We partnered with Swablam Odisha to establish its digital presence through a professionally designed website.",
+        profile: "",
+    },
+    {
+        name: "Deepak Kumar Sethi",
+        position: "CEO · Bio Harvest Innovation Private Limited",
+        industry: "Agriculture & Agritech",
+        services: "Website Development, Digital Solutions & Social Media Management",
+        testimonial: "Supporting Bio Harvest Innovation's digital growth through website development and digital solutions, including social media management.",
+        profile: "",
+    },
+    {
+        name: "Deepak Pal",
+        position: "CEO · DDJ of Technology",
+        industry: "Mobility & Transportation Technology",
+        services: "Website Design & Development",
+        testimonial: "Developing a digital presence for a mobility-focused platform operating in the ride-hailing ecosystem and working with Uber.",
+        profile: "",
+    },
+    {
+        name: "Bohidur Agro Farms",
+        position: "CEO · Agriculture & Agribusiness",
+        industry: "Agriculture & Agribusiness",
+        services: "Logo Design & Social Media Management",
+        testimonial: "Building a distinctive brand identity and strengthening its digital presence through professional logo design and social media implementation.",
+        profile: "",
+    },
+    {
+        name: "Astra Agrotech",
+        position: "CEO · Agriculture & Agrotechnology",
+        industry: "Agriculture & Agrotechnology",
+        services: "Logo Design & Website Development",
+        testimonial: "Developing a professional brand identity and digital presence through logo design and website development.",
+        profile: "",
+    },
     {
         name: "Sarah Mitchell",
         position: "Founder & CEO",
@@ -71,9 +112,25 @@ function TestimonialCard({
 }) {
     return (
         <div className="flex w-[300px] shrink-0 flex-col justify-between rounded-2xl border border-black/[0.08] bg-white p-5 sm:w-[360px] sm:p-6">
-            <p className="text-sm leading-7 text-black/70 sm:text-base">
-                "{testimonial.testimonial}"
-            </p>
+            <div>
+                {testimonial.industry || testimonial.services ? (
+                    <div className="mb-3 flex flex-wrap gap-1.5">
+                        {testimonial.industry ? (
+                            <span className="rounded-full bg-[#F1EFFA] px-2.5 py-0.5 text-[11px] font-medium text-[#3C32A3]">
+                                {testimonial.industry}
+                            </span>
+                        ) : null}
+                        {testimonial.services ? (
+                            <span className="rounded-full border border-black/[0.08] bg-[#F8F8F8] px-2.5 py-0.5 text-[11px] font-medium text-[#616161]">
+                                {testimonial.services}
+                            </span>
+                        ) : null}
+                    </div>
+                ) : null}
+                <p className="text-sm leading-7 text-black/70 sm:text-base">
+                    &ldquo;{testimonial.testimonial}&rdquo;
+                </p>
+            </div>
 
             <div className="mt-8 flex items-center gap-3">
                 {testimonial.profile ? (
@@ -85,9 +142,10 @@ function TestimonialCard({
                         className="size-10 shrink-0 rounded-full object-cover"
                     />
                 ) : (
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-sm font-medium text-neutral-500">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#F1EFFA] text-xs font-semibold text-[#3C32A3]">
                         {testimonial.name
                             .split(" ")
+                            .slice(0, 2)
                             .map((word) => word[0])
                             .join("")}
                     </div>
@@ -97,7 +155,7 @@ function TestimonialCard({
                     <p className="text-sm font-medium text-black">
                         {testimonial.name}
                     </p>
-                    <p className="mt-0.5 text-xs text-black/45">
+                    <p className="mt-0.5 text-xs text-[#616161]">
                         {testimonial.position}
                     </p>
                 </div>
@@ -113,50 +171,15 @@ function TestimonialRow({
     items: TestimonialProps[]
     reverse?: boolean
 }) {
-    const x = useMotionValue(0)
-    const trackRef = useRef<HTMLDivElement>(null)
-    const animation = useRef<ReturnType<typeof animate> | null>(null)
-
-    useEffect(() => {
-        const track = trackRef.current
-
-        if (!track) return
-
-        const halfWidth = track.scrollWidth / 2
-
-        const start = reverse ? -halfWidth : 0
-        const end = reverse ? 0 : -halfWidth
-
-        x.set(start)
-
-        animation.current = animate(x, end, {
-            duration: 35,
-            repeat: Infinity,
-            ease: "linear",
-        })
-
-        return () => animation.current?.stop()
-    }, [reverse, items, x])
-
     return (
-        <div
-            className="flex overflow-hidden"
-            onMouseEnter={() => animation.current?.pause()}
-            onMouseLeave={() => animation.current?.play()}
-        >
-            <motion.div
-                ref={trackRef}
-                className="flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4"
-                style={{ x }}
-            >
-                {[...items, ...items].map((testimonial, index) => (
-                    <TestimonialCard
-                        key={`${testimonial.name}-${index}`}
-                        testimonial={testimonial}
-                    />
-                ))}
-            </motion.div>
-        </div>
+        <InfiniteSlider gap={16} duration={38} durationOnHover={85} reverse={reverse} className="w-full">
+            {items.map((testimonial) => (
+                <TestimonialCard
+                    key={testimonial.name}
+                    testimonial={testimonial}
+                />
+            ))}
+        </InfiniteSlider>
     )
 }
 
@@ -170,7 +193,7 @@ export default function TestimonialSection() {
     )
 
     return (
-        <main className="w-full overflow-hidden">
+        <div className="w-full overflow-hidden">
             <section className="mx-auto flex max-w-7xl flex-col items-center px-5 text-center sm:px-8">
                 <SectionHeading className="text-3xl font-medium tracking-tight sm:text-5xl">
                     What people say
@@ -194,6 +217,6 @@ export default function TestimonialSection() {
                     <ProgressiveBlur direction="right" className="absolute inset-y-0 right-0 w-24 sm:w-40" blurLayers={6} blurIntensity={0.35} />
                 </div>
             </section>
-        </main>
+        </div>
     )
 }

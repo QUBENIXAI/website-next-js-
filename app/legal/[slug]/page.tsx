@@ -47,10 +47,10 @@ async function LegalDocument({ params }: { params: Promise<{ slug: string }> }) 
             <BlogArticleHeader backHref="/" />
             <BlogFrame>
                 <BlogReveal>
-                    <p className="text-sm text-[#8a8a8a]">{page.date}</p>
+                    <p className="text-sm text-[#616161]">{page.date}</p>
                     <h1 className="mt-3 text-3xl font-medium tracking-tight text-black sm:text-4xl">{page.title}</h1>
                     <p className="mt-4 text-base leading-7 text-[#616161]">{page.description}</p>
-                    <div className="[&_a]:text-[#A78BFA] [&_a]:decoration-[#A78BFA]">
+                    <div className="[&_a]:text-[#3C32A3] [&_a]:decoration-[#3C32A3]">
                         <BlogBody content={page.content} />
                     </div>
                 </BlogReveal>

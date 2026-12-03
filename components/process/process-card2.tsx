@@ -19,7 +19,7 @@ export default function ProcessCard2() {
                 />
                 <div className="relative">
                     <p className="text-base font-medium tracking-tight sm:text-xl">02. Plan</p>
-                    <p className="mt-1 text-xs leading-5 text-[#9a9a9a] sm:text-sm sm:leading-normal">We identify the right approach, define the scope, and select technologies that fit the problem and available resources.</p>
+                    <p className="mt-1 text-xs leading-5 text-[#616161] sm:text-sm sm:leading-normal">We identify the right approach, define the scope, and select technologies that fit the problem and available resources.</p>
                 </div>
             </div>
         </div>

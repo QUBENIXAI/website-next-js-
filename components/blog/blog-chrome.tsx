@@ -59,7 +59,7 @@ export function BlogArticleHeader({ nextHref, backHref = "/blog" }: { nextHref?:
 export function BlogFooter() {
     return (
         <footer className="bg-[#f4f4f4] px-6 pt-8 pb-16 text-center">
-            <p className="text-sm text-[#8a8a8a]">More blogs coming soon</p>
+            <p className="text-sm text-[#616161]">More blogs coming soon</p>
         </footer>
     )
 }

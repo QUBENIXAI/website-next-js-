@@ -3,6 +3,7 @@
 import Image from "next/image"
 import SectionHeading from "@/components/section-heading"
 import TeamBrief from "./team-brief"
+import { ConnectedFlow, CountUp, IndustriesOrbit, ToolsGrid } from "./stats-illustrations"
 import { ProgressiveBlur } from "../progressive-blur"
 import { InfiniteSlider } from "../infinite-slider"
 
@@ -49,28 +50,37 @@ function BlueStatsCard() {
         <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-[1rem] bg-gradient-to-bl from-[#A78BFA] via-[#D8D0FA] to-[#fff] p-5 sm:p-6">
             <div>
                 {/* 50+ Tools Built */}
-                <div className="rounded-2xl sm:rounded-[22px] bg-white p-5 sm:p-6 shadow-sm border border-black/[0.04]">
-                    <div className="text-4xl sm:text-6xl font-medium tracking-tight text-black">
-                        50+
+                <div className="flex items-center justify-between gap-4 rounded-2xl sm:rounded-[22px] bg-white p-5 sm:p-6 shadow-sm border border-black/[0.04]">
+                    <div className="min-w-0">
+                        <div className="text-4xl sm:text-6xl font-medium tracking-tight text-black">
+                            <CountUp to={50} suffix="+" />
+                        </div>
+                        <p className="mt-3 text-sm sm:text-base font-medium text-[#171717]">
+                            Tools Built for specific AI problems
+                        </p>
                     </div>
-                    <p className="mt-3 text-sm sm:text-base font-medium text-[#171717]">
-                        Tools Build for specific AI problems
-                    </p>
+                    <ToolsGrid />
                 </div>
 
                 {/* 6+ Industries Served */}
-                <div className="mt-4 rounded-2xl sm:rounded-[22px] bg-white p-5 sm:p-6 shadow-sm border border-black/[0.04] flex flex-col items-end text-right">
-                    <div className="text-4xl sm:text-6xl font-medium tracking-tight text-black">
-                        6+
+                <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl sm:rounded-[22px] bg-white p-5 sm:p-6 shadow-sm border border-black/[0.04]">
+                    <IndustriesOrbit />
+                    <div className="flex min-w-0 flex-col items-end text-right">
+                        <div className="text-4xl sm:text-6xl font-medium tracking-tight text-black">
+                            <CountUp to={6} suffix="+" />
+                        </div>
+                        <p className="mt-3 text-sm sm:text-base font-medium text-[#171717]">
+                            Industries Served
+                        </p>
                     </div>
-                    <p className="mt-3 text-sm sm:text-base font-medium text-[#171717]">
-                        Industries Served
-                    </p>
                 </div>
             </div>
 
             {/* Bottom Statement */}
-            <div className="mt-6 sm:mt-8">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8">
+                <div className="self-end">
+                    <ConnectedFlow />
+                </div>
                 <p className="text-lg sm:text-2xl text-[#3F46B5] leading-snug max-w-[250px] font-medium">
                     END-TO-END CONNECTED BUSINESS SOLUTION
                 </p>
@@ -227,6 +237,7 @@ function TechStackCard() {
                                 src={tech.image}
                                 alt={tech.name}
                                 fill
+                                unoptimized={tech.image.endsWith(".svg")}
                                 sizes="48px"
                                 className="object-cover"
                             />

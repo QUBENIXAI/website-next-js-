@@ -1,4 +1,6 @@
 import SectionHeading from "../section-heading";
+import { FadeUp } from "../motion/fade-up";
+import { MobileCarousel } from "../ui/mobile-carousel";
 import ProcessCard1 from "./process-card1";
 import ProcessCard2 from "./process-card2";
 import ProcessCard3 from "./process-card3";
@@ -15,17 +17,13 @@ export default function ProcessSection() {
                 </p>
             </section>
 
-            <div className="-mx-4 carousel-inset mt-8 flex w-[calc(100%+2rem)] snap-x snap-mandatory gap-8 overflow-x-auto overscroll-x-contain scroll-smooth [-webkit-overflow-scrolling:touch] [scrollbar-width:none] sm:-mx-6 sm:mt-10 sm:w-[calc(100%+3rem)] md:mx-0 md:w-full md:max-w-6xl md:snap-none md:flex-col md:items-center md:gap-5 md:overflow-visible md:px-0 lg:flex-row lg:items-stretch lg:justify-center [&::-webkit-scrollbar]:hidden">
-                <div className="w-[calc(100%-3.25rem)] shrink-0 snap-start [&>div]:w-full [&>div]:max-w-none md:w-full md:max-w-[380px] md:[&>div]:max-w-[380px]">
-                    <ProcessCard1 />
-                </div>
-                <div className="w-[calc(100%-3.25rem)] shrink-0 snap-start [&>div]:w-full [&>div]:max-w-none md:w-full md:max-w-[380px] md:[&>div]:max-w-[380px]">
-                    <ProcessCard2 />
-                </div>
-                <div className="w-[calc(100%-3.25rem)] shrink-0 snap-start [&>div]:w-full [&>div]:max-w-none md:w-full md:max-w-[380px] md:[&>div]:max-w-[380px]">
-                    <ProcessCard3 />
-                </div>
-            </div>
+            <FadeUp className="w-full max-w-6xl">
+                <MobileCarousel
+                    label="Our Process"
+                    items={[<ProcessCard1 key="1" />, <ProcessCard2 key="2" />, <ProcessCard3 key="3" />]}
+                    desktopClassName="mt-10 hidden w-full max-w-6xl md:flex md:flex-col md:items-center md:gap-5 lg:flex-row lg:items-stretch lg:justify-center [&>div]:w-full [&>div]:max-w-[380px]"
+                />
+            </FadeUp>
         </div>
     )
 }
@@ -45,7 +43,7 @@ const LastCard = () => {
                 />
                 <div className="relative">
                     <p className="text-base font-medium tracking-tight sm:text-xl">04. Support and Continuous Improvement</p>
-                    <p className="mt-1 text-xs leading-5 text-[#9a9a9a] sm:text-sm sm:leading-normal">We provide ongoing support, monitor real-world performance, and refine the solution based on user feedback to ensure long-term value and sustained growth.</p>
+                    <p className="mt-1 text-xs leading-5 text-[#616161] sm:text-sm sm:leading-normal">We provide ongoing support, monitor real-world performance, and refine the solution based on user feedback to ensure long-term value and sustained growth.</p>
                 </div>
             </div>
         </div>

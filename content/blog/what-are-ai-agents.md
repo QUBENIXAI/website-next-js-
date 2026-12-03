@@ -6,7 +6,10 @@ author: "Qubenix Editorial Team"
 readingTime: "9 min read"
 image: "/blog/ai-agents.png"
 imageAlt: "Illustration of connected devices and business tools"
-order: 2
+order: 5
+category: "AI Agents"
+keywords: "what are AI agents, AI agents for business, agentic AI, autonomous agents, AI agent use cases, LLM tool calling"
+cardTitle: "What Are AI Agents?"
 ---
 
 ![Illustration of connected devices and business tools](/blog/ai-agents.png)

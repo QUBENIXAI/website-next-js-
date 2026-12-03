@@ -2,61 +2,64 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ListIcon, XIcon, ArrowBendRightDownIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, ListIcon, XIcon } from "@phosphor-icons/react";
 import { CalendarDotIcon } from "@phosphor-icons/react";
 import { AnimatePresence, LayoutGroup, motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import LogoDoodle from "./logo-doodle";
 
 const Links = {
     Products: "/products",
     Industry: "/industries",
-    // Consultancy: "",
-    Blog: "/blog",
+    Partners: "/partners",
+    Resources: "/blog",
     OurTeam: "/our-team",
-    // Prompts: "/prompts",
     careers: "/careers",
 }
 
 const labels: Record<keyof typeof Links, string> = {
     Products: "Portfolio",
-    Industry: "Industry",
-    // Consultancy: "Consultancy",
-    Blog: "Blogs",
+    Industry: "Industries",
+    Partners: "Partners",
+    Resources: "Resources",
     OurTeam: "Our Team",
-    // Prompts: "Prompts",
     careers: "Careers",
 }
+
+const RESOURCE_ITEMS = [
+    {
+        label: "Blogs",
+        description: "AI automation, agents & software insights",
+        href: "/blog",
+    },
+    {
+        label: "AI Prompts",
+        description: "Production-ready prompts for workflows & agents",
+        href: "/prompts",
+    },
+]
 
 const hoverSpring = { type: "spring" as const, stiffness: 380, damping: 32 }
 
 export default function Header() {
     const pathname = usePathname();
     const [hoveredLink, setHoveredLink] = useState<keyof typeof Links | null>(null);
+    const [resourcesOpen, setResourcesOpen] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-    const currentLink = (Object.keys(Links) as (keyof typeof Links)[]).find(
-        (name) => pathname === Links[name]
-    ) ?? null;
+    const currentLink =
+        pathname === "/blog" || pathname === "/prompts"
+            ? "Resources"
+            : (Object.keys(Links) as (keyof typeof Links)[]).find(
+                  (name) => pathname === Links[name]
+              ) ?? null;
     const highlighted = hoveredLink ?? currentLink;
     const blogIndex = pathname === "/blog"
     const { scrollY } = useScroll();
-    const backgroundColor = useTransform(
-        scrollY,
-        [0, 72],
-        blogIndex
-            ? ["rgba(244,244,244,0)", "rgba(244,244,244,0.92)"]
-            : ["rgba(248,248,248,0)", "rgba(248,248,248,0.82)"]
-    );
-    const borderColor = useTransform(scrollY, [0, 72], ["rgba(0,0,0,0)", "rgba(0,0,0,0.1)"]);
-    const backdropFilter = useTransform(scrollY, [0, 72], ["blur(0px)", "blur(20px)"]);
-    const borderRadius = useTransform(scrollY, [0, 72], [0, 8]);
-    const footerRef = useRef<HTMLElement | null>(null)
-    const scrollToFooter = () => {
-        footerRef.current = document.getElementById("footer")
-        footerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-    }
+    const backdropOpacity = useTransform(scrollY, [0, 72], [0, 1]);
     useEffect(() => {
         setMenuOpen(false)
+        setResourcesOpen(false)
     }, [pathname])
 
     useEffect(() => {
@@ -80,16 +83,14 @@ export default function Header() {
                 : ""
                 }`}
         >
-            <motion.div
-                className="pointer-events-auto relative z-50 grid w-full max-w-5xl grid-cols-[1fr_auto] items-center border px-3 py-2 sm:px-4 lg:grid-cols-[1fr_auto_1fr]"
-                style={{
-                    backgroundColor,
-                    borderColor,
-                    backdropFilter,
-                    WebkitBackdropFilter: backdropFilter,
-                    borderRadius,
-                }}
-            >
+            <div className="pointer-events-auto relative z-50 grid w-full max-w-5xl grid-cols-[1fr_auto] items-center px-3 py-2 sm:px-4 lg:grid-cols-[1fr_auto_1fr]">
+                <motion.span
+                    aria-hidden
+                    style={{ opacity: backdropOpacity }}
+                    className={`pointer-events-none absolute inset-0 -z-10 rounded-lg border border-black/10 backdrop-blur-[20px] ${
+                        blogIndex ? "bg-[#f4f4f4]/92" : "bg-[#f8f8f8]/82"
+                    }`}
+                />
                 {/* Logo */}
                 <Link href="/" className="flex items-center">
                     <HeaderLogo />
@@ -99,11 +100,102 @@ export default function Header() {
                 <LayoutGroup>
                     <nav
                         className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
-                        onMouseLeave={() => setHoveredLink(null)}
+                        onMouseLeave={() => {
+                            setHoveredLink(null)
+                            setResourcesOpen(false)
+                        }}
                     >
                         {Object.entries(Links).map(([key, value]) => {
                             const name = key as keyof typeof Links
                             const active = highlighted === name
+
+                            if (name === "Resources") {
+                                return (
+                                    <div
+                                        key={key}
+                                        className="relative"
+                                        onMouseEnter={() => {
+                                            setHoveredLink("Resources")
+                                            setResourcesOpen(true)
+                                        }}
+                                        onMouseLeave={() => setResourcesOpen(false)}
+                                    >
+                                        <button
+                                            type="button"
+                                            aria-expanded={resourcesOpen}
+                                            aria-haspopup="menu"
+                                            onClick={() => setResourcesOpen((open) => !open)}
+                                            className="relative inline-flex items-center gap-1 whitespace-nowrap px-4 py-2.5 text-xs font-medium sm:text-sm"
+                                        >
+                                            {active && (
+                                                <motion.span
+                                                    layoutId="nav-hover"
+                                                    className="pointer-events-none absolute inset-0 border border-dashed border-[#8063D8]"
+                                                    transition={hoverSpring}
+                                                >
+                                                    <span className="absolute -top-1 -left-1 size-2 bg-[#8063D8]" />
+                                                    <span className="absolute -top-1 -right-1 size-2 bg-[#8063D8]" />
+                                                    <span className="absolute -bottom-1 -left-1 size-2 bg-[#8063D8]" />
+                                                    <span className="absolute -right-1 -bottom-1 size-2 bg-[#8063D8]" />
+                                                </motion.span>
+                                            )}
+
+                                            <motion.span
+                                                className="relative inline-flex items-center gap-1"
+                                                animate={{
+                                                    color: active ? "#8063D8" : "#171717",
+                                                }}
+                                                transition={{ duration: 0.2 }}
+                                            >
+                                                {labels[name]}
+                                                <CaretDownIcon
+                                                    weight="bold"
+                                                    className={`size-3 transition-transform duration-200 ${resourcesOpen ? "rotate-180" : ""}`}
+                                                />
+                                            </motion.span>
+                                        </button>
+
+                                        <AnimatePresence>
+                                            {resourcesOpen ? (
+                                                <motion.div
+                                                    role="menu"
+                                                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                    exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                                                    transition={{ duration: 0.16 }}
+                                                    className="absolute top-full left-1/2 z-50 mt-2 w-64 -translate-x-1/2 rounded-xl border border-[#E5E5E5] bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(16,12,36,0.18)]"
+                                                >
+                                                    {RESOURCE_ITEMS.map((item) => {
+                                                        const isItemActive = pathname === item.href
+                                                        return (
+                                                            <Link
+                                                                key={item.href}
+                                                                href={item.href}
+                                                                role="menuitem"
+                                                                onClick={() => setResourcesOpen(false)}
+                                                                className={`block rounded-lg px-3 py-2.5 transition-colors hover:bg-[#F1EFFA] ${
+                                                                    isItemActive ? "bg-[#F1EFFA]" : ""
+                                                                }`}
+                                                            >
+                                                                <span
+                                                                    className={`block text-xs font-semibold sm:text-sm ${
+                                                                        isItemActive ? "text-[#3C32A3]" : "text-[#171717]"
+                                                                    }`}
+                                                                >
+                                                                    {item.label}
+                                                                </span>
+                                                                <span className="mt-0.5 block text-[11px] leading-4 text-[#616161]">
+                                                                    {item.description}
+                                                                </span>
+                                                            </Link>
+                                                        )
+                                                    })}
+                                                </motion.div>
+                                            ) : null}
+                                        </AnimatePresence>
+                                    </div>
+                                )
+                            }
 
                             return (
                                 <Link
@@ -153,15 +245,16 @@ export default function Header() {
                             onClick={() =>
                                 window.open(
                                     "https://calendly.com/qubenix-info/30min",
-                                    "_blank"
+                                    "_blank",
+                                    "noopener,noreferrer"
                                 )
                             }
                             className="rounded-md p-0.5 text-white"
                         >
                             <span className="flex items-center justify-center gap-1.5 rounded-sm border border-neutral-300 bg-white px-3 py-2 sm:gap-2 sm:px-4 sm:py-3">
-                                <p className="text-xs font-medium text-black sm:text-sm">
+                                <span className="text-xs font-medium text-black sm:text-sm">
                                     Schedule a Call
-                                </p>
+                                </span>
 
                                 <span className="flex [&_svg]:size-3.5 sm:[&_svg]:size-4">
                                     <CalendarDotIcon color="black" />
@@ -186,7 +279,7 @@ export default function Header() {
                         )}
                     </button>
                 </div>
-            </motion.div>
+            </div>
 
             {/* Mobile Navigation */}
             <AnimatePresence>
@@ -216,6 +309,31 @@ export default function Header() {
                                 const name = key as keyof typeof Links
                                 const active = currentLink === name
 
+                                if (name === "Resources") {
+                                    return (
+                                        <div key={key} className="px-3 py-2">
+                                            <p className="text-xs font-semibold uppercase tracking-wider text-[#616161]">
+                                                Resources
+                                            </p>
+                                            <div className="mt-1.5 flex flex-col border-l border-[#E5E5E5] pl-3">
+                                                {RESOURCE_ITEMS.map((item) => (
+                                                    <Link
+                                                        key={item.href}
+                                                        href={item.href}
+                                                        aria-current={pathname === item.href ? "page" : undefined}
+                                                        className={`py-2 text-sm font-medium ${
+                                                            pathname === item.href ? "text-[#8063D8]" : "text-[#171717]"
+                                                        }`}
+                                                        onClick={() => setMenuOpen(false)}
+                                                    >
+                                                        {item.label}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )
+                                }
+
                                 return (
                                     <Link
                                         href={value}
@@ -234,24 +352,23 @@ export default function Header() {
 
                             {/* Mobile CTA */}
                             <div className="px-2 pt-2 pb-1">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setMenuOpen(false)
-                                        scrollToFooter()
-                                    }}
-                                    className="w-full rounded-md p-0.5 text-white"
+                                <a
+                                    href="https://calendly.com/qubenix-info/30min"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => setMenuOpen(false)}
+                                    className="block w-full rounded-md p-0.5 text-white"
                                 >
-                                    <span className="flex items-center justify-center gap-1.5 rounded-sm border border-white bg-linear-to-b from-[#A78BFA] to-[#3C32AC] px-3 py-2 shadow-[0_10px_8px_-2px_rgba(0,0,0,0.25)] sm:gap-2 sm:px-4 sm:py-3">
-                                        <p className="text-xs font-medium sm:text-sm">
+                                    <span className="flex items-center justify-center gap-1.5 rounded-xl bg-[#3C32A3] px-3 py-2.5 shadow-[0_8px_20px_-6px_rgba(60,50,163,0.45)] transition-colors hover:bg-[#2F2685] sm:gap-2 sm:px-4 sm:py-3">
+                                        <span className="text-xs font-medium sm:text-sm">
                                             Schedule a Call
-                                        </p>
+                                        </span>
 
                                         <span className="flex [&_svg]:size-3.5 sm:[&_svg]:size-4">
                                             <CalendarDotIcon />
                                         </span>
                                     </span>
-                                </button>
+                                </a>
                             </div>
                         </motion.nav>
                     </>
@@ -263,18 +380,25 @@ export default function Header() {
 
 export const HeaderLogo = () => {
     return (
-        <main className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
+            {/* Seasonal doodle (components/logo-doodle): decorative overlays only —
+                the logo image itself is unchanged. Remove <LogoDoodle /> after the holidays. */}
+            <span className="group/logo relative inline-block shrink-0">
             <Image
   src="/Header.png"
   alt="Qubenix"
-  width={500}
-  height={120}
+  width={6510}
+  height={1701}
+  sizes="160px"
   priority
-  className="h-7 w-auto shrink-0 object-contain sm:h-8 md:h-7 lg:h-9"
+  style={{ width: "auto" }}
+  className="h-7 shrink-0 object-contain sm:h-8 md:h-7 lg:h-9"
 />
+                <LogoDoodle />
+            </span>
             {/* <h1 className="font-sans text-lg font-semibold sm:text-xl text-[#2F1BB1]">
                 QUBENIX
             </h1> */}
-        </main>
+        </div>
     )
 }

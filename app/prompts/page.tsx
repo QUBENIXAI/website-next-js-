@@ -1,19 +1,21 @@
-import SectionHeading from "@/components/section-heading";
 import type { Metadata } from "next";
+import Footer from "@/components/footer";
+import PromptsLibrary from "@/components/prompts-library";
 
 export const metadata: Metadata = {
-    title: "Prompts",
+    title: "AI Prompt Library | Qubenix",
+    description:
+        "Production-ready AI prompts for agents, workflow automation, engineering, sales, and SEO built by Qubenix.",
+    alternates: { canonical: "/prompts" },
 };
 
 export default function PromptsPage() {
     return (
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 py-16 sm:px-6">
-            <SectionHeading className="text-3xl font-semibold sm:text-5xl">
-                Prompts
-            </SectionHeading>
-            <p className="mt-4 max-w-xl text-center text-base leading-6 text-[#616161] sm:text-lg sm:leading-7">
-                Prompts and starting points for the workflows, agents, and automations we put into practice.
-            </p>
+        <main className="flex w-full flex-1 flex-col items-center bg-background">
+            <PromptsLibrary />
+            <div className="mt-16 w-full sm:mt-24">
+                <Footer />
+            </div>
         </main>
     );
 }

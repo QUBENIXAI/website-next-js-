@@ -4,9 +4,12 @@ description: "A comprehensive technical guide to building AI customer support ch
 date: "October 18, 2026"
 author: "Qubenix Editorial Team"
 readingTime: "4 min read"
-image: ""
-imageAlt: ""
-order: 5
+image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+imageAlt: "Person chatting on a phone while working on a laptop"
+order: 8
+category: "Customer Experience"
+keywords: "AI chatbot for customer support, RAG chatbot, customer service automation, CRM chatbot integration, helpdesk AI"
+cardTitle: "AI Chatbots for Support"
 ---
 
 ### Key takeaways

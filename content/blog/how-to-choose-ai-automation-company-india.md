@@ -4,9 +4,12 @@ description: "A practical evaluation checklist for selecting an AI automation co
 date: "October 18, 2026"
 author: "Qubenix Editorial Team"
 readingTime: "4 min read"
-image: ""
-imageAlt: ""
-order: 9
+image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80"
+imageAlt: "Team planning a project with sticky notes on a wall"
+order: 12
+category: "Guides"
+keywords: "AI automation company India, choose AI development partner, AI agency India, DPDP Act compliance, AI vendor checklist"
+cardTitle: "Choosing an AI Partner in India"
 ---
 
 ### Key takeaways

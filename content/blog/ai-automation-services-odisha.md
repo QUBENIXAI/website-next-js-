@@ -4,9 +4,12 @@ description: "A practical guide to AI automation services in Odisha and Bhubanes
 date: "October 18, 2026"
 author: "Qubenix Editorial Team"
 readingTime: "4 min read"
-image: ""
-imageAlt: ""
-order: 10
+image: "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80"
+imageAlt: "Small team collaborating around a table"
+order: 13
+category: "Guides"
+keywords: "AI automation services Odisha, AI company Bhubaneswar, business automation Odisha, AI solutions Odisha"
+cardTitle: "AI Automation in Odisha"
 ---
 
 ### Key takeaways

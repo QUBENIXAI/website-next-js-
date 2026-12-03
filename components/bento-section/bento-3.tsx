@@ -10,9 +10,9 @@ export default function Bento3() {
             </div>
 
             <div className="mt-auto px-4 pb-4 pt-1 sm:px-5 sm:pb-5">
-                <h2 className="text-base font-medium tracking-tight text-black sm:text-[17px]">
+                <h3 className="text-base font-medium tracking-tight text-black sm:text-[17px]">
                     Industry Specific AI Solutions
-                </h2>
+                </h3>
 
                 <p className="mt-1.5 text-sm leading-6 text-[#1a1a1a]">
                     Build AI solutions, API integrations, and data workflows around your industry&apos;s operations.
